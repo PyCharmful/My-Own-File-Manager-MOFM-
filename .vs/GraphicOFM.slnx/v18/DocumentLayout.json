@@ -22,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
@@ -40,6 +40,10 @@
               "OwnerCaption": "%2"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "GraphicOFM",
@@ -49,7 +53,6 @@
               "RelativeToolTip": "GraphicOFM\\GraphicOFM.csproj",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-11-25T18:37:55.857Z",
-              "EditorCaption": "",
               "OwnerCaption": "GraphicOFM"
             },
             {
@@ -62,7 +65,6 @@
               "RelativeToolTip": "GraphicOFM\\FormMain.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-19T17:53:15.447Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }
           ]
