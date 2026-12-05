@@ -2,7 +2,6 @@ d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Rel
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Release\net10.0-windows7.0\win-x64\GraphicOFM.deps.json
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Release\net10.0-windows7.0\win-x64\GraphicOFM.runtimeconfig.json
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Release\net10.0-windows7.0\win-x64\GraphicOFM.dll
-d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Release\net10.0-windows7.0\win-x64\GraphicOFM.pdb
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.FormAbout.resources
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.FormMain.resources
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.Properties.Resources.resources
@@ -15,7 +14,6 @@ d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Rel
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.csproj.Up2Date
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.dll
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\refint\GraphicOFM.dll
-d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.pdb
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\GraphicOFM.genruntimeconfig.cache
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\obj\Release\net10.0-windows7.0\win-x64\ref\GraphicOFM.dll
 d:\Программирование\My-Own-File-Manager-MOFM-\GraphicOFM\bin\Release\net10.0-windows7.0\win-x64\Microsoft.CSharp.dll

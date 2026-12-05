@@ -14,6 +14,7 @@ namespace GraphicOFM
         }
         // Вывод на экран директории
         static string currentDir = "";
+        static int lastSelected = -1;
         List<string> listDirect = new List<string>();
         List<string> listFile = new List<string>();
         DiskInfo disks = new DiskInfo();
@@ -21,16 +22,13 @@ namespace GraphicOFM
         private bool isUpdating = true;
         public async void ShowContent(string dir = @"C:\")
         {
-            
+
             var listDisk = disks.driveList;
             // Если последний символ пути не равен /, то дописываем его
             if (dir[^1] != Path.DirectorySeparatorChar)
             {
                 dir = string.Concat(dir, Path.DirectorySeparatorChar);
             }
-            // Меняется текст на текущую директорию
-            textBoxInsertDirectory.Text = dir;
-            currentDir = textBoxInsertDirectory.Text;
             // Очистка окон
             listViewDirectory.Items.Clear();
             listViewFile.Items.Clear();
@@ -38,11 +36,16 @@ namespace GraphicOFM
             await Task.Run(() =>
             {
                 DirectCreate fileShow = new DirectCreate(new StringBuilder(dir));
+                // Если произошла ошибка при переходе в директорию
+                if (fileShow.IsErrorHappened == true)
+                {
+                    dir = dir[0..(dir.IndexOf(Path.DirectorySeparatorChar) + 1)];
+                }
                 listDirect.AddRange(fileShow.DirectoryToStringFormat().ToList());
                 listFile.AddRange(fileShow.FileToStringFormat().ToList());
             });
             // Заполнение окон
-            foreach (var i in listDirect.ToList()) 
+            foreach (var i in listDirect.ToList())
             {
                 listViewDirectory.Items.Add(i);
             }
@@ -52,7 +55,12 @@ namespace GraphicOFM
             }
             listDirect.RemoveRange(0, listDirect.Count);
             listFile.RemoveRange(0, listFile.Count);
+
+            // Меняется текст на текущую директорию
+            textBoxInsertDirectory.Text = dir;
+            currentDir = textBoxInsertDirectory.Text;
             isUpdating = true;
+            lastSelected = comboBoxDiskSelect.SelectedIndex;
         }
         // По умолчанию при запуске
         private void FormMain_Load(object sender, EventArgs e)
@@ -64,8 +72,18 @@ namespace GraphicOFM
         private void comboBoxDiskSelect_SelectedValueChanged(object sender, EventArgs e)
         {
             // Используется, чтобы не перекрывать смену директории по окну текста через comboBox
-            if (isUpdating == true)
+            try
+            {
+                if (isUpdating == true)
+                    ShowContent(comboBoxDiskSelect.SelectedItem.ToString());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.GetType().ToString()}");
+                comboBoxDiskSelect.SelectedIndex = lastSelected;
                 ShowContent(comboBoxDiskSelect.SelectedItem.ToString());
+                return;
+            }
         }
         // Смена директории
         private void textBoxInsertDirectory_KeyDown(object sender, KeyEventArgs e)
@@ -240,6 +258,9 @@ namespace GraphicOFM
             }
         }
 
-        
+        private void comboBoxDiskSelect_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

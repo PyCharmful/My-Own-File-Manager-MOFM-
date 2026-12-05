@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj": {}
+    "d:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj": {}
   },
   "projects": {
-    "D:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj": {
+    "d:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj": {
       "version": "0.1.0",
       "restore": {
-        "projectUniqueName": "D:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj",
+        "projectUniqueName": "d:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj",
         "projectName": "GraphicOFM",
-        "projectPath": "D:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj",
+        "projectPath": "d:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\GraphicOFM.csproj",
         "packagesPath": "C:\\Users\\konst\\.nuget\\packages\\",
-        "outputPath": "D:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\obj\\",
+        "outputPath": "d:\\Программирование\\My-Own-File-Manager-MOFM-\\GraphicOFM\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

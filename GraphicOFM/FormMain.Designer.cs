@@ -157,7 +157,7 @@
             // 
             // buttonMovePrev
             // 
-            buttonMovePrev.Image = Properties.Resources.ButtonMovePrev1;
+            buttonMovePrev.Image = Properties.Resources.ButtonMovePrev;
             buttonMovePrev.Location = new Point(324, 58);
             buttonMovePrev.Name = "buttonMovePrev";
             buttonMovePrev.Size = new Size(33, 33);
@@ -183,6 +183,7 @@
             comboBoxDiskSelect.Name = "comboBoxDiskSelect";
             comboBoxDiskSelect.Size = new Size(118, 23);
             comboBoxDiskSelect.TabIndex = 10;
+            comboBoxDiskSelect.SelectedIndexChanged += comboBoxDiskSelect_SelectedIndexChanged;
             comboBoxDiskSelect.SelectedValueChanged += comboBoxDiskSelect_SelectedValueChanged;
             // 
             // FormMain
