@@ -20,47 +20,52 @@ namespace GraphicOFM
         DiskInfo disks = new DiskInfo();
         // Используется для снятия конфликта смены директории
         private bool isUpdating = true;
-        public async void ShowContent(string dir = @"C:\")
+        public async Task<bool> ShowContent(string dir = @"C:\")
         {
+            if (string.IsNullOrWhiteSpace(dir))
+                return false;
 
-            var listDisk = disks.driveList;
-            // Если последний символ пути не равен /, то дописываем его
-            if (dir[^1] != Path.DirectorySeparatorChar)
+            try
             {
-                dir = string.Concat(dir, Path.DirectorySeparatorChar);
-            }
-            // Очистка окон
-            listViewDirectory.Items.Clear();
-            listViewFile.Items.Clear();
-            // Создание объекта класса DirectCreate для вызова его свойств (Список папок, файлов и т. д)
-            await Task.Run(() =>
-            {
-                DirectCreate fileShow = new DirectCreate(new StringBuilder(dir));
-                // Если произошла ошибка при переходе в директорию
-                if (fileShow.IsErrorHappened == true)
+                if (dir[^1] != Path.DirectorySeparatorChar)
+                    dir += Path.DirectorySeparatorChar;
+
+                var content = await Task.Run(() => new DirectCreate(new StringBuilder(dir)));
+
+                if (content.IsErrorHappened)
                 {
-                    dir = dir[0..(dir.IndexOf(Path.DirectorySeparatorChar) + 1)];
+                    MessageBox.Show(this,
+                        $"Не удалось открыть «{dir}»:\n{content.Error?.Message}",
+                        "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    textBoxInsertDirectory.Text = textBoxInsertDirectory.Text[0..
+                        (textBoxInsertDirectory.Text.IndexOf(Path.DirectorySeparatorChar) + 1)];
+                    return false;
                 }
-                listDirect.AddRange(fileShow.DirectoryToStringFormat().ToList());
-                listFile.AddRange(fileShow.FileToStringFormat().ToList());
-            });
-            // Заполнение окон
-            foreach (var i in listDirect.ToList())
-            {
-                listViewDirectory.Items.Add(i);
-            }
-            foreach (var i in listFile.ToList())
-            {
-                listViewFile.Items.Add(i);
-            }
-            listDirect.RemoveRange(0, listDirect.Count);
-            listFile.RemoveRange(0, listFile.Count);
 
-            // Меняется текст на текущую директорию
-            textBoxInsertDirectory.Text = dir;
-            currentDir = textBoxInsertDirectory.Text;
-            isUpdating = true;
-            lastSelected = comboBoxDiskSelect.SelectedIndex;
+                listViewDirectory.Items.Clear();
+                listViewFile.Items.Clear();
+
+                foreach (string name in content.DirectoryToStringFormat())
+                    listViewDirectory.Items.Add(name);
+
+                foreach (string name in content.FileToStringFormat())
+                    listViewFile.Items.Add(name);
+
+                textBoxInsertDirectory.Text = dir;
+                currentDir = dir;
+                isUpdating = true;
+                lastSelected = comboBoxDiskSelect.SelectedIndex;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this,
+                    $"Не удалось открыть «{dir}»:\n{ex.Message}",
+                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                textBoxInsertDirectory.Text = textBoxInsertDirectory.Text[0..
+                        (textBoxInsertDirectory.Text.IndexOf(Path.DirectorySeparatorChar) + 1)];
+                return false;
+            }
         }
         // По умолчанию при запуске
         private void FormMain_Load(object sender, EventArgs e)
@@ -101,7 +106,7 @@ namespace GraphicOFM
                     int foundIndex = -1;
                     string driveRoot = Path.GetPathRoot(textBoxInsertDirectory.Text);
                     // Передаем в метод показа содержимое введенного TextBox
-                    ShowContent(Convert.ToString(textBoxInsertDirectory.Text));
+                    ShowContent(textBoxInsertDirectory.Text);
                     // Смена выбранного списка в comboBox
                     for (int i = 0; i < comboBoxDiskSelect.Items.Count; i++)
                     {
@@ -150,7 +155,7 @@ namespace GraphicOFM
             try
             {
                 // Берем введенную строку
-                string moveDirect = Convert.ToString(textBoxInsertDirectory.Text);
+                string moveDirect = textBoxInsertDirectory.Text;
                 // Создаем переменную, которая является обрезанной частью moveDirect
                 // Убирает дополнительно /
                 string dirBack = moveDirect.Remove(moveDirect.LastIndexOf(Path.DirectorySeparatorChar));
@@ -177,7 +182,7 @@ namespace GraphicOFM
 
         private void buttonMoveNext_Click(object sender, EventArgs e)
         {
-            string moveDirect = Convert.ToString(textBoxInsertDirectory.Text);
+            string moveDirect = textBoxInsertDirectory.Text;
             var DirSelect = listViewDirectory.SelectedItems[0];
             moveDirect = string.Concat(moveDirect, DirSelect.Text + Path.DirectorySeparatorChar);
             ShowContent(Convert.ToString(moveDirect));
@@ -194,7 +199,7 @@ namespace GraphicOFM
         private void listViewDirectory_ItemActivate(object sender, EventArgs e)
         {
             // Извлекается текст из выбранного элемента
-            string moveDirect = Convert.ToString(textBoxInsertDirectory.Text);
+            string moveDirect = textBoxInsertDirectory.Text;
             // Выбираем выбранный элемент
             var DirSelect = listViewDirectory.SelectedItems[0];
             // Создаем путь к выбранной директории из текущей + выбранный элемент + \
@@ -209,7 +214,7 @@ namespace GraphicOFM
         private void listViewFile_ItemActivate(object sender, EventArgs e)
         {
             var selectedItem = listViewFile.SelectedItems[0];
-            string openDirect = Path.Combine(Convert.ToString(textBoxInsertDirectory.Text), selectedItem.Text);
+            string openDirect = Path.Combine(textBoxInsertDirectory.Text, selectedItem.Text);
             if (File.Exists(openDirect))
             {
                 try
@@ -230,7 +235,7 @@ namespace GraphicOFM
         // Кнопки перехода к директории
         private void buttonMoveDirect_Click(object sender, System.EventArgs e)
         {
-            if (!Path.Exists(Convert.ToString(textBoxInsertDirectory.Text)))
+            if (!Path.Exists(textBoxInsertDirectory.Text))
             {
                 MessageBox.Show("Директория отсутствует");
                 textBoxInsertDirectory.Text = currentDir;
@@ -240,7 +245,7 @@ namespace GraphicOFM
                 int foundIndex = -1;
                 string driveRoot = Path.GetPathRoot(textBoxInsertDirectory.Text);
                 // Передаем в метод показа содержимое введенного TextBox
-                ShowContent(Convert.ToString(textBoxInsertDirectory.Text));
+                ShowContent(textBoxInsertDirectory.Text);
                 // Смена выбранного списка в comboBox
                 for (int i = 0; i < comboBoxDiskSelect.Items.Count; i++)
                 {

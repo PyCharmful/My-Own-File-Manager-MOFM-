@@ -9,52 +9,39 @@ namespace GraphicOFM.Classes
     // Данные о директории.
     class DirectCreate
     {
-        // Объект для взаимодействия с директорией
-        DirectoryInfo direct;
-        // Массив из файлов
-        public FileInfo[] FilesDir { get; private set; }
-        // Массив из папок
-        public DirectoryInfo[] DirsDir { get; private set; }
-        public StringBuilder DirPath { get; private set; }
-        public bool IsErrorHappened = false;
-        public DirectCreate(StringBuilder s = null) // Конструктор класса
+        public FileInfo[] FilesDir { get; private set; } = Array.Empty<FileInfo>();
+        public DirectoryInfo[] DirsDir { get; private set; } = Array.Empty<DirectoryInfo>();
+        public StringBuilder? DirPath { get; private set; }
+        public bool IsErrorHappened { get; private set; }
+        public Exception? Error { get; private set; }
+        public DirectCreate(StringBuilder? s = null)
         {
+            DirPath = s;
+            string pathString = s?.ToString() ?? @"C:\";
+
             try
             {
-                DirPath = s;
-                string pathString = DirPath?.ToString() ?? @"C:\";
-                direct = new DirectoryInfo(pathString);
+                var direct = new DirectoryInfo(pathString);
                 FilesDir = direct.GetFiles();
                 DirsDir = direct.GetDirectories();
             }
-            catch(Exception ex)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show($"Ошибка: {ex.GetType().ToString()}");
-                string pathString = DirPath.ToString()[0..(DirPath.ToString().IndexOf(Path.DirectorySeparatorChar) + 1)];
-                direct = new DirectoryInfo(pathString);
-                FilesDir = direct.GetFiles();
-                DirsDir = direct.GetDirectories();
+                // Не показываем MessageBox из фонового потока
+                // и не пытаемся читать тот же недоступный диск ещё раз.
+                Error = ex;
                 IsErrorHappened = true;
+                FilesDir = Array.Empty<FileInfo>();
+                DirsDir = Array.Empty<DirectoryInfo>();
             }
         }
-        // GUI code
         public string[] DirectoryToStringFormat()
         {
-            string[] listDirect = new string[DirsDir.Length];
-            for (int i = 0; i < DirsDir.Length; i++)
-            {
-                listDirect[i] = Convert.ToString(DirsDir[i].Name);
-            }
-            return listDirect;
+            return DirsDir.Select(d => d.Name).ToArray();
         }
         public string[] FileToStringFormat()
         {
-            string[] listFile = new string[FilesDir.Length];
-            for (int i = 0; i < FilesDir.Length; i++)
-            {
-                listFile[i] = Convert.ToString(FilesDir[i].Name);
-            }
-            return listFile;
+            return FilesDir.Select(f => f.Name).ToArray();
         }
     }
 }
