@@ -20,17 +20,37 @@ namespace GraphicOFM
         DiskInfo disks = new DiskInfo();
         // Используется для снятия конфликта смены директории
         private bool isUpdating = true;
+
+        public void RefreshDiskSelect()
+        {
+            string selectedName = comboBoxDiskSelect.SelectedItem?.ToString();
+
+            isUpdating = false; // гасим пересчёт меток и ShowContent на время обновления
+            comboBoxDiskSelect.Items.Clear();
+            comboBoxDiskSelect.Items.AddRange(disks.SetDrivers());
+
+            for (int i = 0; i < comboBoxDiskSelect.Items.Count; i++)
+                if (comboBoxDiskSelect.Items[i].ToString() == selectedName)
+                    comboBoxDiskSelect.SelectedIndex = i;
+
+            isUpdating = true;
+        }
+        // Обновление информаций о жестком диске
+        private void FormMain_Activated(object sender, EventArgs e)
+        {
+            RefreshDiskSelect();
+        }
         public async Task<bool> ShowContent(string dir = @"C:\")
         {
             if (string.IsNullOrWhiteSpace(dir))
                 return false;
-
             try
             {
                 if (dir[^1] != Path.DirectorySeparatorChar)
                     dir += Path.DirectorySeparatorChar;
 
                 var content = await Task.Run(() => new DirectCreate(new StringBuilder(dir)));
+                
 
                 if (content.IsErrorHappened)
                 {
@@ -70,9 +90,22 @@ namespace GraphicOFM
         // По умолчанию при запуске
         private void FormMain_Load(object sender, EventArgs e)
         {
-            comboBoxDiskSelect.Items.AddRange(disks.SetDrivers());
+            // Заполняем список дисков при первом запуске,
+            // иначе SelectedIndex = 0 сработает по пустому ComboBox
+            RefreshDiskSelect();
             // Назначается при старте программы дефолтная директория
             comboBoxDiskSelect.SelectedIndex = 0;
+            DriveInfo selectedDrive = new DriveInfo(comboBoxDiskSelect.SelectedItem.ToString());
+            // Если размер в гигабайтах слишком мал, то выводим мегабайты
+            if (selectedDrive.TotalFreeSpace / Math.Pow(1024, 3) > 1)
+            {
+                labelDiskSpace.Text = $"Available space: {selectedDrive.TotalFreeSpace / Math.Pow(1024, 3):0} GB";
+            }
+            else
+            {
+                labelDiskSpace.Text = $"Available space: {selectedDrive.TotalFreeSpace / Math.Pow(1024, 2):0} MB";
+            }
+            labelDiskFileSystem.Text = $"File system: {selectedDrive.DriveFormat}";
         }
         private void comboBoxDiskSelect_SelectedValueChanged(object sender, EventArgs e)
         {
@@ -80,7 +113,19 @@ namespace GraphicOFM
             try
             {
                 if (isUpdating == true)
+                {
+                    DriveInfo selectedDrive = new DriveInfo(comboBoxDiskSelect.SelectedItem.ToString());
+                    if (selectedDrive.TotalFreeSpace / Math.Pow(1024, 3) > 1)
+                    {
+                        labelDiskSpace.Text = $"Available space: {selectedDrive.TotalFreeSpace / Math.Pow(1024, 3):0} GB";
+                    }
+                    else
+                    {
+                        labelDiskSpace.Text = $"Available space: {selectedDrive.TotalFreeSpace / Math.Pow(1024, 2):0} MB";
+                    }
+                    labelDiskFileSystem.Text = $"File system: {selectedDrive.DriveFormat}";
                     ShowContent(comboBoxDiskSelect.SelectedItem.ToString());
+                }
             }
             catch (Exception ex)
             {
@@ -262,7 +307,32 @@ namespace GraphicOFM
                 comboBoxDiskSelect.SelectedIndex = foundIndex;
             }
         }
+        // Тестовое контекстное меню
+        private void listViewDirectory_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && listViewDirectory.SelectedItems.Count > 0)
+            {
+                // Координаты клика
+                var hit = listViewDirectory.HitTest(e.Location);
+                if (hit.Item != null && hit.Item.Selected)
+                {
+                    var menu = new ContextMenuStrip();
+            
+                    var copyItem = new ToolStripMenuItem("Copy");
+                    copyItem.Click += (s, args) =>
+                    {
+                        // Действие при нажатии на пункт меню
+                        string selectedText = hit.Item.Text;
+                        Clipboard.SetText(selectedText);
+                    };
 
+                    menu.Items.Add(copyItem);
+            
+                    // Отображаем меню в точке клика относительно ListView
+                    menu.Show(listViewDirectory, e.Location);
+                }
+            }
+        }
         private void comboBoxDiskSelect_SelectedIndexChanged(object sender, EventArgs e)
         {
 
