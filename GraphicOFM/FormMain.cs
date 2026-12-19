@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.IO;
 namespace GraphicOFM
 {
     public partial class FormMain : Form
@@ -20,6 +21,7 @@ namespace GraphicOFM
         DiskInfo disks = new DiskInfo();
         // Используется для снятия конфликта смены директории
         private bool isUpdating = true;
+        // Файл для взаимодействия контекстного меню
 
         public void RefreshDiskSelect()
         {
@@ -319,14 +321,19 @@ namespace GraphicOFM
                     var menu = new ContextMenuStrip();
             
                     var copyItem = new ToolStripMenuItem("Copy");
+                    var replaceItem = new ToolStripMenuItem("Replace");
                     copyItem.Click += (s, args) =>
                     {
                         // Действие при нажатии на пункт меню
-                        string selectedText = hit.Item.Text;
-                        Clipboard.SetText(selectedText);
+                        DirectoryInfo copiedFolder = new DirectoryInfo(currentDir + Path.DirectorySeparatorChar 
+                            + listViewDirectory.SelectedItems[0].Text);
+                        var formCopy = new FormTransfer(copiedFolder);
+                        formCopy.Owner = this;
+                        formCopy.ShowDialog();
                     };
 
                     menu.Items.Add(copyItem);
+                    menu.Items.Add(replaceItem);
             
                     // Отображаем меню в точке клика относительно ListView
                     menu.Show(listViewDirectory, e.Location);
