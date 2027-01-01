@@ -1,9 +1,7 @@
 using GraphicOFM.Classes;
 using System.Diagnostics;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using System.IO;
+using Microsoft.VisualBasic.FileIO;
 namespace GraphicOFM
 {
     public partial class FormMain : Form
@@ -322,6 +320,9 @@ namespace GraphicOFM
             
                     var copyItem = new ToolStripMenuItem("Copy");
                     var replaceItem = new ToolStripMenuItem("Replace");
+                    var deleteItem = new ToolStripMenuItem("Delete");
+                    var recycleItem = new ToolStripMenuItem("Move to Recycle Bin");
+                    
                     copyItem.Click += (s, args) =>
                     {
                         // Действие при нажатии на пункт меню
@@ -342,8 +343,37 @@ namespace GraphicOFM
                         ShowContent(Convert.ToString(replacedFolder.Root));
                     };
 
+                    deleteItem.Click += (s, args) =>
+                    {
+                        if (MessageBox.Show("Are you sure?", "Delete item", MessageBoxButtons.OKCancel,
+                                MessageBoxIcon.Warning) == DialogResult.OK)
+                        {
+                            DirectoryInfo toDelete = new DirectoryInfo(currentDir + Path.DirectorySeparatorChar
+                                + listViewDirectory.SelectedItems[0].Text);
+                            toDelete.Delete(true);
+                            ShowContent(Convert.ToString(toDelete.Root));
+                        }
+                    };
+
+                    recycleItem.Click += (s, args) =>
+                    {
+                        if (MessageBox.Show("Are you sure?", "Delete item", MessageBoxButtons.OKCancel,
+                                MessageBoxIcon.Warning) == DialogResult.OK)
+                        {
+                            DirectoryInfo toDelete = new DirectoryInfo(currentDir + Path.DirectorySeparatorChar
+                                + listViewDirectory.SelectedItems[0].Text);
+                            FileSystem.DeleteDirectory(
+                                toDelete.FullName,
+                                UIOption.OnlyErrorDialogs,
+                                RecycleOption.SendToRecycleBin);
+                            ShowContent(Convert.ToString(toDelete.Root));
+                        }
+                    };
+                    
                     menu.Items.Add(copyItem);
                     menu.Items.Add(replaceItem);
+                    menu.Items.Add(deleteItem);
+                    menu.Items.Add(recycleItem);
             
                     // Отображаем меню в точке клика относительно ListView
                     menu.Show(listViewDirectory, e.Location);
