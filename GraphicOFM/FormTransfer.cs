@@ -81,7 +81,7 @@ public partial class FormTransfer : Form
 
         if (!Directory.Exists(destinationRoot))
         {
-            MessageBox.Show("Destination root doesn't exist.");
+            MessageBox.Show("Destination folder doesn't exist.");
             return;
         }
 

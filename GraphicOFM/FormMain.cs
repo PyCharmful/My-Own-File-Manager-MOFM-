@@ -332,6 +332,16 @@ namespace GraphicOFM
                         formCopy.ShowDialog();
                     };
 
+                    replaceItem.Click += (s, args) =>
+                    {
+                        DirectoryInfo replacedFolder = new DirectoryInfo(currentDir + Path.DirectorySeparatorChar
+                            + listViewDirectory.SelectedItems[0].Text);
+                        var formReplace = new FormReplace(replacedFolder);
+                        formReplace.Owner = this;
+                        formReplace.ShowDialog();
+                        ShowContent(Convert.ToString(replacedFolder.Root));
+                    };
+
                     menu.Items.Add(copyItem);
                     menu.Items.Add(replaceItem);
             

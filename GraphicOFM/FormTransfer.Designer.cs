@@ -114,7 +114,7 @@ partial class FormTransfer
         Controls.Add(labelDestionation);
         FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
         StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        Text = "FormTransfer";
+        Text = "Copy to";
         Load += FormTransfer_Load;
         ResumeLayout(false);
         PerformLayout();

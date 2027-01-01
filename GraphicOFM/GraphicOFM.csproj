@@ -26,6 +26,9 @@
     <Compile Update="FormTransfer.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="FormReplace.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
